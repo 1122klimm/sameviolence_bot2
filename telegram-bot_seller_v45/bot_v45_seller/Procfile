@@ -1,0 +1,1 @@
+worker: python -c "import os,sys; os.chdir('tgbot') if os.path.isdir('tgbot') else None; sys.path.insert(0,os.getcwd()); exec(open('main.py').read())"

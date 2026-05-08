@@ -1,0 +1,10 @@
+[phases.setup]
+nixPkgs = ["python311"]
+
+[phases.install]
+cmds = [
+  "python -m venv /opt/venv && . /opt/venv/bin/activate && pip install --upgrade pip && pip install -r requirements.txt"
+]
+
+[start]
+cmd = ". /opt/venv/bin/activate && python -c \"import os,sys; os.chdir('tgbot') if os.path.isdir('tgbot') else None; sys.path.insert(0,os.getcwd()); exec(open('main.py').read())\""
